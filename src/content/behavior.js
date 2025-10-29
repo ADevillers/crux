@@ -156,7 +156,11 @@ const BehaviorEngine = (() => {
       
       if (agent.mood > 60 && Math.random() < 0.01) {
         shake(agent);
-        DialogueSystem.reactToEvent(agent, 'hover');
+        if (agent.aiEnabled && Math.random() < 0.5) {
+          agent.speakWithAI('hover');
+        } else {
+          DialogueSystem.reactToEvent(agent, 'hover');
+        }
       }
     } else {
       agent.mood = Math.max(0, agent.mood - MOOD_DECREASE_RATE * deltaTime);
@@ -188,7 +192,12 @@ const BehaviorEngine = (() => {
   const reactToClick = (agent) => {
     shake(agent);
     agent.mood = Math.min(100, agent.mood + 20);
-    DialogueSystem.reactToEvent(agent, 'click');
+    
+    if (agent.aiEnabled && Math.random() < 0.4) {
+      agent.speakWithAI('click');
+    } else {
+      DialogueSystem.reactToEvent(agent, 'click');
+    }
     
     if (agent.eyes) {
       EyeSystem.widenEyes(agent.eyes, 800);
@@ -203,7 +212,11 @@ const BehaviorEngine = (() => {
     
     if (Math.random() < 0.1) {
       shake(agent);
-      DialogueSystem.reactToEvent(agent, 'typing');
+      if (agent.aiEnabled && Math.random() < 0.3) {
+        agent.speakWithAI('typing');
+      } else {
+        DialogueSystem.reactToEvent(agent, 'typing');
+      }
     }
   };
 

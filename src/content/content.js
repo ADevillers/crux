@@ -1,9 +1,9 @@
-// 🕸️ Crux - Main Content Script
+// 🕸️ Crux - Main Content Script (v0.3.0 AI-Native)
 
 (function() {
   'use strict';
 
-  console.log('🕸️ Crux: Awakening...');
+  console.log('🕸️ Crux v0.3.0: AI-Native agents awakening...');
 
   let isActive = false;
 
@@ -14,10 +14,9 @@
       return;
     }
 
-    console.log('🕸️ Crux: Possessing the page...');
+    console.log('🕸️ Crux: Possessing the page with AI autonomy...');
     isActive = true;
 
-    // Wait for DOM to be ready
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', startCrux);
     } else {
@@ -25,17 +24,28 @@
     }
   };
 
-  // Start Crux systems
+  // Start all Crux systems
   const startCrux = () => {
     try {
-      // Initialize all systems
-      AgentManager.init();
+      // Initialize corruption controller
+      if (typeof CorruptionController !== 'undefined') {
+        CorruptionController.init();
+        console.log('✅ Corruption controller initialized');
+      }
       
-      console.log('🕸️ Crux: The page is now possessed.');
+      // Initialize agent manager
+      if (typeof AgentManager !== 'undefined') {
+        AgentManager.init();
+        console.log('✅ Agent manager initialized');
+      }
+      
+      console.log('🕸️ Crux: The page is now possessed by AI agents.');
+      console.log('💡 Agents will decide their own actions using OpenAI');
       console.log('🕸️ Tip: Type exorcise() or press Ctrl+Shift+X to purge');
       
       // Listen for dynamic content
       observeDOMChanges();
+      
     } catch (error) {
       console.error('🕸️ Crux: Failed to possess page:', error);
     }
@@ -51,8 +61,22 @@
     console.log('🕸️ Crux: Deactivating...');
     isActive = false;
 
-    ExorcismSystem.quickReset();
-    AgentManager.stop();
+    // Quick reset
+    if (typeof ExorcismSystem !== 'undefined') {
+      ExorcismSystem.quickReset();
+    } else {
+      // Manual cleanup if exorcism not available
+      if (typeof AgentManager !== 'undefined') {
+        AgentManager.destroyAll();
+      }
+      if (typeof CorruptionController !== 'undefined') {
+        CorruptionController.reset();
+      }
+    }
+
+    if (typeof AgentManager !== 'undefined') {
+      AgentManager.stop();
+    }
 
     if (observer) {
       observer.disconnect();
@@ -67,11 +91,10 @@
     observer = new MutationObserver((mutations) => {
       if (!isActive) return;
 
-      // Check if new interactive elements were added
       let hasNewElements = false;
       mutations.forEach(mutation => {
         mutation.addedNodes.forEach(node => {
-          if (node.nodeType === 1) { // Element node
+          if (node.nodeType === 1) {
             const interactiveElements = node.querySelectorAll 
               ? node.querySelectorAll('button, a, input, textarea, select, [role="button"]')
               : [];
@@ -82,11 +105,10 @@
         });
       });
 
-      // Create agents for new elements
-      if (hasNewElements && AgentManager.getCount() < 50) {
+      if (hasNewElements && typeof AgentManager !== 'undefined' && AgentManager.getCount() < 50) {
         setTimeout(() => {
           AgentManager.createAgents();
-        }, 1000); // Delay to avoid performance issues
+        }, 1000);
       }
     });
 
@@ -105,33 +127,46 @@
         stopCrux();
       }
       sendResponse({ success: true, active: isActive });
-    } else if (request.action === 'getStatus') {
-      const corruptionStatus = CorruptionSystem.getStatus();
+    } 
+    else if (request.action === 'getStatus') {
+      const corruptionStatus = typeof CorruptionController !== 'undefined' 
+        ? CorruptionController.getState() 
+        : { level: 0, message: 'Unknown' };
+      
       sendResponse({
         active: isActive,
-        agentCount: AgentManager.getCount(),
+        agentCount: typeof AgentManager !== 'undefined' ? AgentManager.getCount() : 0,
         corruption: corruptionStatus
       });
-    } else if (request.action === 'exorcise') {
-      ExorcismSystem.performExorcism();
+    } 
+    else if (request.action === 'exorcise') {
+      if (typeof ExorcismSystem !== 'undefined') {
+        ExorcismSystem.performExorcism();
+      }
       sendResponse({ success: true });
-    } else if (request.action === 'setCorruption') {
-      if (isActive) {
-        const newLevel = CorruptionSystem.setLevel(request.level);
-        sendResponse({ success: true, level: newLevel });
+    } 
+    else if (request.action === 'setCorruption') {
+      if (isActive && typeof CorruptionController !== 'undefined') {
+        CorruptionController.setLevel(request.level);
+        sendResponse({ success: true, level: request.level });
       } else {
         sendResponse({ success: false, error: 'Extension not active' });
       }
     }
+    else if (request.action === 'reloadAI') {
+      // Reload AI settings for all agents
+      console.log('🔄 Reloading AI settings...');
+      sendResponse({ success: true });
+    }
+    
     return true;
   });
 
   // Check if should auto-start
   chrome.storage.sync.get(['cruxEnabled'], (result) => {
-    if (result.cruxEnabled !== false) { // Default: enabled
+    if (result.cruxEnabled !== false) {
       initCrux();
     }
   });
 
 })();
-

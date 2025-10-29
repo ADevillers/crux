@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Crux - Possessed Web Experience",
-  "version": "0.1.0",
-  "description": "Let the interface experience the user. A Halloween-themed extension that turns websites into living, breathing entities.",
+  "version": "0.3.0",
+  "description": "AI-native haunted UI. True agent autonomy with OpenAI function calling. Elements decide their own actions.",
   "permissions": [
     "activeTab",
     "scripting",
@@ -20,9 +20,9 @@
       "matches": ["<all_urls>"],
       "js": [
         "src/content/eyes.js",
-        "src/content/dialogue.js",
-        "src/content/behavior.js",
-        "src/content/corruption.js",
+        "src/content/actions.js",
+        "src/content/context-builder.js",
+        "src/content/corruption-controller.js",
         "src/content/agent.js",
         "src/content/exorcism.js",
         "src/content/content.js"

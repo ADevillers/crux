@@ -70,6 +70,57 @@
         </button>
       </div>
 
+      <div class="settings-section">
+        <button class="settings-toggle" id="settingsToggle">
+          ⚙️ AI Settings
+        </button>
+        
+        <div class="settings-panel" id="settingsPanel" style="display: none;">
+          <div class="settings-content">
+            <h3>🧠 OpenAI Integration</h3>
+            
+            <div class="ai-status" id="aiStatus">
+              <span class="ai-indicator" id="aiIndicator">⚠️</span>
+              <span id="aiStatusText">API key not configured</span>
+            </div>
+            
+            <div class="form-group">
+              <label for="apiKeyInput">OpenAI API Key</label>
+              <input 
+                type="password" 
+                id="apiKeyInput" 
+                class="input-field" 
+                placeholder="sk-..."
+              >
+              <div class="form-help">
+                Get your API key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="aiEnabledToggle">
+                <span>Enable AI-powered agents</span>
+              </label>
+              <div class="form-help">
+                When enabled, agents use AI for dynamic dialogue and behavior
+              </div>
+            </div>
+            
+            <div class="button-group">
+              <button class="btn btn-secondary" id="testConnectionBtn">
+                🔌 Test Connection
+              </button>
+              <button class="btn btn-primary" id="saveApiKeyBtn">
+                💾 Save
+              </button>
+            </div>
+            
+            <div id="connectionStatus" class="connection-status" style="display: none;"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="tips-section">
         <p class="tip">💡 <strong>Tip:</strong> Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> to exorcise</p>
         <p class="tip">💡 Type <code>exorcise()</code> in console</p>
@@ -77,7 +128,7 @@
     </main>
 
     <footer>
-      <p class="version">v0.1.0</p>
+      <p class="version">v0.2.0 - AI Powered</p>
     </footer>
   </div>
 

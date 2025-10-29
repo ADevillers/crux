@@ -1,6 +1,7 @@
 // 🕸️ Crux Popup Logic
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Main elements
   const toggleCrux = document.getElementById('toggleCrux');
   const statusDot = document.getElementById('statusDot');
   const statusText = document.getElementById('statusText');
@@ -13,6 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const corruptionControl = document.getElementById('corruptionControl');
   const corruptionSlider = document.getElementById('corruptionSlider');
   const sliderValue = document.getElementById('sliderValue');
+
+  // Settings elements
+  const settingsToggle = document.getElementById('settingsToggle');
+  const settingsPanel = document.getElementById('settingsPanel');
+  const aiStatus = document.getElementById('aiStatus');
+  const aiIndicator = document.getElementById('aiIndicator');
+  const aiStatusText = document.getElementById('aiStatusText');
+  const apiKeyInput = document.getElementById('apiKeyInput');
+  const aiEnabledToggle = document.getElementById('aiEnabledToggle');
+  const testConnectionBtn = document.getElementById('testConnectionBtn');
+  const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
+  const connectionStatus = document.getElementById('connectionStatus');
 
   // Get current tab
   const getCurrentTab = async () => {
@@ -160,8 +173,134 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Settings toggle
+  settingsToggle.addEventListener('click', () => {
+    const isVisible = settingsPanel.style.display !== 'none';
+    settingsPanel.style.display = isVisible ? 'none' : 'block';
+    settingsToggle.textContent = isVisible ? '⚙️ AI Settings' : '⚙️ AI Settings ▼';
+  });
+
+  // Load AI settings
+  const loadAISettings = async () => {
+    try {
+      const result = await chrome.storage.sync.get(['openaiApiKey', 'aiEnabled']);
+      
+      // Update API key field
+      if (result.openaiApiKey) {
+        apiKeyInput.value = result.openaiApiKey;
+        aiStatus.classList.add('active');
+        aiIndicator.textContent = '✅';
+        aiStatusText.textContent = 'API key configured';
+      } else {
+        aiStatus.classList.remove('active');
+        aiIndicator.textContent = '⚠️';
+        aiStatusText.textContent = 'API key not configured';
+      }
+      
+      // Update AI enabled toggle
+      aiEnabledToggle.checked = result.aiEnabled || false;
+    } catch (error) {
+      console.error('Failed to load AI settings:', error);
+    }
+  };
+
+  // Save API key
+  saveApiKeyBtn.addEventListener('click', async () => {
+    const apiKey = apiKeyInput.value.trim();
+    const aiEnabled = aiEnabledToggle.checked;
+    
+    if (!apiKey) {
+      showConnectionStatus('Please enter an API key', 'error');
+      return;
+    }
+    
+    if (!apiKey.startsWith('sk-')) {
+      showConnectionStatus('Invalid API key format. Should start with "sk-"', 'error');
+      return;
+    }
+    
+    try {
+      await chrome.storage.sync.set({ 
+        openaiApiKey: apiKey,
+        aiEnabled: aiEnabled
+      });
+      
+      showConnectionStatus('✅ Settings saved successfully!', 'success');
+      loadAISettings();
+      
+      // Reload the page to activate AI
+      const tab = await getCurrentTab();
+      chrome.tabs.sendMessage(tab.id, { action: 'reloadAI' }, () => {
+        if (chrome.runtime.lastError) {
+          // Ignore error if content script not loaded
+        }
+      });
+    } catch (error) {
+      showConnectionStatus('Failed to save settings: ' + error.message, 'error');
+    }
+  });
+
+  // Test connection
+  testConnectionBtn.addEventListener('click', async () => {
+    const apiKey = apiKeyInput.value.trim();
+    
+    if (!apiKey) {
+      showConnectionStatus('Please enter an API key first', 'error');
+      return;
+    }
+    
+    // Save the key temporarily to test
+    await chrome.storage.sync.set({ openaiApiKey: apiKey });
+    
+    // Show loading state
+    testConnectionBtn.textContent = '🔄 Testing...';
+    testConnectionBtn.disabled = true;
+    
+    try {
+      const response = await chrome.runtime.sendMessage({ action: 'testAIConnection' });
+      
+      if (response.success) {
+        showConnectionStatus('✅ ' + response.message, 'success');
+        loadAISettings();
+      } else {
+        showConnectionStatus('❌ ' + response.error, 'error');
+      }
+    } catch (error) {
+      showConnectionStatus('❌ Connection test failed: ' + error.message, 'error');
+    } finally {
+      testConnectionBtn.textContent = '🔌 Test Connection';
+      testConnectionBtn.disabled = false;
+    }
+  });
+
+  // Show connection status message
+  const showConnectionStatus = (message, type) => {
+    connectionStatus.textContent = message;
+    connectionStatus.className = `connection-status ${type}`;
+    connectionStatus.style.display = 'block';
+    
+    setTimeout(() => {
+      connectionStatus.style.display = 'none';
+    }, 5000);
+  };
+
+  // AI enabled toggle
+  aiEnabledToggle.addEventListener('change', async () => {
+    const aiEnabled = aiEnabledToggle.checked;
+    await chrome.storage.sync.set({ aiEnabled });
+    
+    // Notify content script
+    const tab = await getCurrentTab();
+    chrome.tabs.sendMessage(tab.id, { action: 'reloadAI' }, () => {
+      if (chrome.runtime.lastError) {
+        // Ignore error if content script not loaded
+      }
+    });
+  });
+
   // Initial load
   loadStatus();
+  loadAISettings();
   
   // Refresh status every 2 seconds when active
   setInterval(() => {

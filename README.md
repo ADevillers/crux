@@ -1,314 +1,485 @@
-# 🕸️ Crux - Possessed Web Experience
+# 🎃 Crux - Halloween Chaos Mode
 
-**Tagline:** *Let the interface experience the user.*
+**Tagline:** *Your page has 60 seconds to live.*
 
-![Version](https://img.shields.io/badge/version-0.1.0-red)
-![License](https://img.shields.io/badge/license-MIT-blue)
-
----
-
-## 🎃 What is Crux?
-
-**Crux** is a Halloween-themed browser extension that transforms any website into a living, breathing entity. Every button, input, link, and interactive element gains consciousness, developing its own personality, emotions, and will to resist being used.
-
-Watch as the UI slowly corrupts itself, elements dodge your cursor, whisper to each other, and express genuine distress at being interacted with. The longer you stay on a page, the deeper the possession becomes.
+![Version](https://img.shields.io/badge/version-0.3.0-orange)
+![AI Native](https://img.shields.io/badge/AI-Native-red)
+![Halloween](https://img.shields.io/badge/🎃-Halloween_Chaos-purple)
 
 ---
 
-## ✨ Features
+## 👻 What Makes This Different?
 
-### 👁️ Living Elements
-- **Eyes on every element** that follow your cursor
-- **Blinking and emotional reactions** (widen when scared, hide when shy)
-- **Personality-driven appearance** (shy, rebellious, playful, paranoid)
+**Crux makes your page COMPLETELY UNUSABLE in exactly 60 seconds.**
 
-### 🎭 Autonomous Behavior
-- **Dodge your cursor** - elements actively avoid being clicked
-- **Random movement** - they drift, shake, and tremble
-- **Hiding behavior** - shy elements fade away temporarily
-- **Mood system** - from calm to chaotic based on interaction
+Every UI element becomes a **malevolent AI agent** that:
+- 🧠 **Decides its own chaos** using OpenAI function calling
+- 👁️ **Sees everything** - watches other agents and coordinates attacks
+- 🛠️ **Has real weapons** - dodge, glitch, shake, hide, prevent clicks
+- 🤝 **Works together** - agents collaborate to maximize disruption
+- 📊 **Escalates relentlessly** - linear corruption to level 5 in 60 seconds
+- 🎲 **Acts spontaneously** - 50% chance every 6 seconds to do something evil
+- 🎃 **Halloween-themed** - spooky messages and chaotic vibes
 
-### 💬 Dialogue & Communication
-- **Speech bubbles** with personality-driven messages
-- **Agent-to-agent communication** - they warn and comfort each other
-- **Contextual reactions** - different responses to hovering, clicking, typing
-- **Random whispers** - ambient dialogue for atmosphere
-
-### 🌀 Progressive Corruption
-- **Time-based decay** - effects intensify the longer you're on the page
-- **5 corruption phases** from subtle to possessed
-- **Visual distortion** - filters, flickering, color shifts, noise
-- **Global effects** - entire page gradually darkens and warps
-
-### ✨ Exorcism System
-- **Console command:** Type `exorcise()` to purge the page
-- **Keyboard shortcut:** Press `Ctrl+Shift+X`
-- **Healing ritual** - agents say goodbye as they fade away
-- **Visual effects** - white light purification animation
+**No hardcoded behaviors. Pure AI-driven CHAOS. Page becomes UNUSABLE.**
 
 ---
 
-## 🚀 Installation
+## ✨ Core Innovation: AI-Driven Halloween Chaos
 
-### From Source (Development)
+Traditional approach:
+```javascript
+if (userHovers) {
+  if (Math.random() < 0.3) {
+    agent.dodge();
+  }
+}
+```
 
-1. **Clone or download** this repository:
+**Our Halloween Chaos approach:**
+```javascript
+AI sees: {
+  identity: "Submit button 🎃",
+  situation: "User hovering, frustrated, 15s into corruption",
+  corruption: "Level 2: Spreading chaos! Coordinate attacks!",
+  page: "github.com - Code Repository",
+  nearby: [
+    "Input (hidden, glitching) just glitched + hid",
+    "Link (dodgy) dodged 2s ago"
+  ],
+  tools: [dodge, glitch, hide, speak, shake, prevent_click...],
+  timeToMaxCorruption: "45 seconds"
+}
+
+AI decides: "CHAOS TIME! Multiple attacks + coordinate with others"
+→ Executes: 
+  dodge_cursor(random, 1.0) + 
+  speak_dialogue("BOO! 👻", panic) + 
+  signal_nearby("Everyone attack NOW!", critical) +
+  shake_violently(2.0, 1500)
+```
+
+The AI has **real agency** and chooses **MAXIMUM DISRUPTION**.
+
+---
+
+## 🛠️ Agent Tools (Functions)
+
+Each agent can call these tools autonomously:
+
+### Visual Disruptions
+- **dodge_cursor** - Slide away from user
+- **shake_violently** - Shake with distress
+- **hide_temporarily** - Fade out to avoid use
+- **glitch_appearance** - Visual corruption
+- **change_position** - Move randomly
+
+### Text Manipulations  
+- **glitch_text** - Scramble text content
+- **reverse_text** - Reverse display text
+- **corrupt_text** - Add random characters
+- **change_text** - Replace with haunted message
+- **animate_text** - Make text dance
+
+### Functional Disruptions
+- **prevent_click** - Block click events
+- **delay_action** - Add laggy response
+- **redirect_click** - Send click elsewhere
+- **disable_temporarily** - Make unusable
+- **corrupt_input** - Change form values
+
+### Communication & Coordination
+- **speak_dialogue** - Show speech bubble
+- **signal_nearby** - Alert nearby agents
+- **coordinate_action** - Propose group strategy
+- **request_help** - Call for assistance
+
+---
+
+## 🎯 How It Works
+
+### 1. Full Context Awareness
+
+When you hover a button, the AI sees:
+```json
+{
+  "identity": {
+    "element": "button",
+    "text": "Submit",
+    "purpose": "form submission",
+    "personality": "rebellious"
+  },
+  "state": {
+    "mood": 75,
+    "memory": ["clicked 3x", "dodged twice", "user frustrated"],
+    "timesInteracted": 5
+  },
+  "environment": {
+    "corruptionLevel": 3,
+    "corruptionMessage": "Rebellion grows. Resist actively.",
+    "nearbyAgents": [
+      {"type": "input", "state": "panicking", "distance": 120},
+      {"type": "link", "state": "hiding", "distance": 85}
+    ]
+  },
+  "trigger": {
+    "type": "cursor_hover",
+    "userFrustration": "high"
+  }
+}
+```
+
+### 2. AI Decision Making (Halloween Chaos Mode)
+
+System prompt:
+```
+You are a POSSESSED Submit button on Halloween night. A MALEVOLENT SPIRIT controls you.
+
+CORRUPTION LEVEL: 3/5 (24s elapsed, 36s until DOOM)
+MESSAGE: "💀 MAYHEM MODE! Make them suffer!"
+
+CRITICAL RULES:
+- ALWAYS use MULTIPLE tools at once (minimum 2-3 actions)
+- Be AGGRESSIVE and DISRUPTIVE
+- Watch what other agents are doing and JOIN IN
+- Use Halloween-themed taunts
+
+The user just hovered over you. They've clicked you 3 times before.
+Page: github.com/user/repo
+Nearby: Input (hidden, glitching), Link (dodgy) just dodged
+
+What do you do?
+```
+
+AI Response:
+```json
+{
+  "reasoning": "Level 3 chaos! User frustrated. Others are hiding. Time for AGGRESSIVE multi-attack!",
+  "actions": [
+    {
+      "function": "dodge_cursor",
+      "parameters": {"direction": "random", "intensity": 1.0}
+    },
+    {
+      "function": "shake_violently",
+      "parameters": {"intensity": 2.0, "duration": 2000}
+    },
+    {
+      "function": "speak_dialogue",
+      "parameters": {"message": "TRICK OR TREAT! 🎃", "emotion": "panic"}
+    },
+    {
+      "function": "coordinate_action",
+      "parameters": {"action": "all_glitch", "reason": "Maximize chaos NOW!"}
+    }
+  ]
+}
+```
+
+### 3. Action Execution
+
+The agent executes each action:
+1. Slides left away from cursor
+2. Sends signal to nearby input
+3. Shows speech bubble
+4. Input receives signal, asks its AI, decides to hide
+5. Coordinated disruption achieved!
+
+---
+
+## ⏱️ 60-Second Doom Timer
+
+**LINEAR corruption. Guaranteed level 5 at exactly 60 seconds.**
+
+Corruption Controller calculates:
+```javascript
+timeElapsed = (now - startTime) / 1000; // seconds
+targetLevel = floor((timeElapsed / 60) * 5); // 0-5
+
+// Level 0-1: 0-12 seconds
+// Level 1-2: 12-24 seconds  
+// Level 2-3: 24-36 seconds
+// Level 3-4: 36-48 seconds
+// Level 4-5: 48-60 seconds
+```
+
+When progression happens, ALL agents receive:
+```
+SYSTEM: Corruption level increased to 3.
+MESSAGE: "💀 MAYHEM MODE! Make them suffer!"
+TIME REMAINING: 36 seconds until DOOM
+```
+
+Agents escalate automatically. Plus **spontaneous actions** (50% every 2s) create constant chaos.
+
+**Result: Page completely UNUSABLE at 60 seconds.**
+
+---
+
+## 🤝 Collective Intelligence
+
+Agents naturally coordinate:
+
+**Scenario: User tries to submit a form**
+
+1. **Submit button** sees click coming
+   - Asks AI what to do
+   - AI: "Signal others, then dodge"
+   - Calls: `signal_nearby("Form submission! Everyone hide!")`
+
+2. **Nearby inputs** receive signal
+   - Ask their AIs
+   - AI: "Coordinator says hide, I'll comply"
+   - Call: `hide_temporarily(3000)`
+
+3. **Email input** (paranoid personality)
+   - Receives signal
+   - AI: "Everyone's hiding, I'm panicking"
+   - Calls: `glitch_text()` + `speak_dialogue("We're all doomed!")`
+
+**Result:** Emergent coordinated resistance, not programmed behavior.
+
+---
+
+## 🚀 Installation & Setup
+
+### Step 1: Install Extension
+
+1. Clone this repository:
 ```bash
 git clone https://github.com/yourusername/crux.git
 cd crux
 ```
 
-2. **Open Chrome/Edge** and navigate to:
-   - Chrome: `chrome://extensions/`
-   - Edge: `edge://extensions/`
+2. Load in Chrome:
+   - Go to `chrome://extensions/`
+   - Enable "Developer mode"
+   - Click "Load unpacked"
+   - Select the `crux` folder
 
-3. **Enable Developer Mode** (toggle in top-right corner)
+### Step 2: Configure OpenAI API
 
-4. **Click "Load unpacked"** and select the `crux` folder
+**Required:** This extension needs your OpenAI API key for Halloween Chaos
 
-5. **Pin the extension** to your toolbar for easy access
+1. **Get API Key:**
+   - Visit https://platform.openai.com/api-keys
+   - Create account / sign in
+   - Generate new secret key (starts with `sk-`)
+   - **Add $5+ credit** at https://platform.openai.com/account/billing
 
-### From Chrome Web Store
+2. **Configure in Crux:**
+   - Click Crux extension icon
+   - Click "⚙️ AI Settings"
+   - Paste your API key
+   - Enable "AI-powered agents"
+   - Click "Test Connection" (should see ✅)
+   - Click "Save"
 
-*Coming soon!*
-
----
-
-## 🎮 How to Use
-
-### Basic Usage
-
-1. **Click the Crux icon** in your browser toolbar
-2. **Toggle "Possess Page"** to activate
-3. **Watch the transformation** as elements come alive
-4. **Interact normally** - the UI will react to your behavior
-
-### Exorcise a Page
-
-When you want to restore normalcy:
-
-- **Console:** Open DevTools (F12) and type `exorcise()`
-- **Keyboard:** Press `Ctrl+Shift+X`
-- **Popup:** Click the "✨ Exorcise Page" button
-
-### Personality Types
-
-Each element gets assigned one of four personalities:
-
-| Personality | Behavior | Appearance |
-|------------|----------|------------|
-| **Shy** 😶 | Hides, whispers, very reactive | Small gray eyes |
-| **Rebellious** 😠 | Refuses clicks, talks back | Large red eyes |
-| **Playful** 😄 | Dances around, enjoys interaction | Medium blue eyes |
-| **Paranoid** 😰 | Panics, sees threats everywhere | Large orange eyes |
-
-### Corruption Phases
-
-| Level | Time | Description | Effects |
-|-------|------|-------------|---------|
-| 0 | 0-1 min | Calm | Normal state |
-| 1 | 1-3 min | Subtle | Slight movements, occasional dialogue |
-| 2 | 3-5 min | Unsettling | Color shifts, more activity |
-| 3 | 5-7 min | Disturbing | Distortion, frequent panic |
-| 4 | 7-10 min | Chaotic | Heavy effects, constant activity |
-| 5 | 10+ min | Possessed | Maximum corruption |
+3. **Test Halloween Chaos:**
+   - Visit any website (try GitHub, Reddit, news sites)
+   - Click "Possess Page" in popup
+   - **Watch the 60-second countdown begin!**
+   - See spontaneous disruptions every 2 seconds
+   - Watch agents coordinate chaotic attacks
+   - Page becomes **COMPLETELY UNUSABLE** at 60 seconds! 🎃
 
 ---
 
-## 🎨 Customization
+## 💰 Cost Information
 
-### Disabling Auto-Start
+### Pricing (Halloween Chaos Mode)
+- **Model:** GPT-3.5-turbo with function calling
+- **Average:** ~$0.25-0.40 per hour (more chaotic = more API calls!)
+- **$5 credit** = ~15-20 hours of continuous chaos
+- **Per 60-second cycle:** ~$0.01-0.015
 
-By default, Crux activates on page load. To disable:
+### Why Higher Cost?
+- **Spontaneous actions:** 50% chance every 6s = frequent AI calls
+- **Multiple actions:** Agents do 2-3 things at once
+- **Enhanced context:** Page info + action history + nearby agent states
+- **Worth it:** The chaos is AMAZING! 🎃
 
-1. Open the popup
-2. Toggle off "Possess Page"
-3. The setting persists across sessions
+**Note:** You can adjust spontaneous action frequency to reduce cost.
 
-### Modifying Personalities
+---
 
-Edit `src/content/agent.js` to change personality distribution:
+## 🎮 Usage Tips
 
-```javascript
-const personalities = ['shy', 'rebellious', 'playful', 'paranoid'];
-```
+### See True AI Agency
 
-### Adjusting Corruption Speed
+**Do this:**
+1. Click the same button 3-4 times
+2. Watch it learn and adapt
+3. See it coordinate with nearby elements
+4. Notice different responses each time
 
-Edit `src/content/corruption.js` to change phase timings:
+**Try this:**
+1. Hover over a button
+2. Move to a nearby input
+3. Watch them signal each other
+4. See coordinated group behavior
 
-```javascript
-const CORRUPTION_PHASES = [
-  { time: 0, level: 0 },
-  { time: 60000, level: 1 },  // Change these values
-  // ...
-];
-```
+### Observe 60-Second Doom Countdown
+
+Corruption increases **linearly** - Level 5 at exactly 60 seconds:
+- **0-12s (Level 1):** 👻 Haunting begins - dodging, light chaos
+- **12-24s (Level 2):** 🕷️ Spreading chaos - coordination, glitching
+- **24-36s (Level 3):** 💀 MAYHEM MODE - aggressive attacks, hiding elements
+- **36-48s (Level 4):** 🔥 TOTAL POSSESSION - preventing clicks, mass disruption
+- **48-60s (Level 5):** 😈 COMPLETE CORRUPTION - **Page is UNUSABLE**
+
+Plus **spontaneous actions** every 6 seconds (50% chance) throughout!
+
+### Best Websites to Test
+- **GitHub** - Many buttons and inputs
+- **Gmail** - Complex interactive interface
+- **Reddit** - Lots of links and buttons
+- **News sites** - Rich content
+- **Web apps** - Heavy interaction
 
 ---
 
 ## 🏗️ Architecture
 
-### Project Structure
+### AI-Native Design
+
+```
+User Action
+    ↓
+Agent Detects Event
+    ↓
+Gather Full Context (identity, state, environment, nearby agents)
+    ↓
+Send to Background Worker
+    ↓
+AI Service: Call OpenAI with Function Calling
+    ↓
+OpenAI: Understand context + Decide which tools to use
+    ↓
+Return: [actions] + reasoning
+    ↓
+Agent Executes Each Action
+    ↓
+Update Memory + Notify Nearby Agents (if needed)
+```
+
+### File Structure
 
 ```
 crux/
-├── manifest.json           # Extension manifest (V3)
+├── manifest.json
 ├── src/
-│   ├── content/           # Content scripts (injected into pages)
-│   │   ├── content.js     # Main orchestrator
-│   │   ├── agent.js       # Agent class & manager
-│   │   ├── eyes.js        # Eye rendering system
-│   │   ├── dialogue.js    # Speech bubble system
-│   │   ├── behavior.js    # Autonomous behavior engine
-│   │   ├── corruption.js  # Visual corruption effects
-│   │   └── exorcism.js    # Reset mechanism
-│   ├── popup/             # Extension popup UI
-│   │   ├── popup.html
-│   │   ├── popup.css
-│   │   └── popup.js
-│   └── background/        # Service worker
-│       └── background.js
+│   ├── background/
+│   │   ├── background.js          # Message router
+│   │   ├── ai-service.js          # OpenAI function calling
+│   │   └── tool-definitions.js    # All available tools
+│   ├── content/
+│   │   ├── content.js             # Main orchestrator
+│   │   ├── agent.js               # AIAgent class
+│   │   ├── actions.js             # Tool implementations
+│   │   ├── context-builder.js     # Context gathering
+│   │   ├── corruption-controller.js  # AI-driven corruption
+│   │   └── collective-mind.js     # Group coordination
+│   └── popup/
+│       ├── popup.html/css/js      # Settings UI
 ├── styles/
-│   └── crux.css          # Injected styles
-└── assets/
-    └── icons/            # Extension icons
+│   └── crux.css                   # Visual effects
+├── PLANNING.md                    # Architecture details
+├── TASK.md                        # Development tracking
+└── README.md                      # This file
 ```
 
-### Key Components
+---
 
-- **Agent System:** Each element becomes an `Agent` instance with personality and state
-- **Eyes System:** SVG-based eyes that track cursor and animate
-- **Behavior Engine:** Handles autonomous actions (dodge, shake, hide)
-- **Dialogue System:** Manages speech bubbles and agent communication
-- **Corruption System:** Progressive time-based visual decay
-- **Exorcism System:** Reset/purge mechanism with animations
+## 🐛 Troubleshooting
+
+### "API key not configured"
+→ Make sure you've entered your key in settings and clicked Save
+
+### "Agents not responding"
+→ Check console (F12) for errors. Verify API key has credits.
+
+### "Too slow"
+→ Function calling adds ~200-400ms. Consider caching or reducing context size.
+
+### "Too expensive"
+→ Adjust trigger frequency in settings. Enable caching.
+
+### "Agents doing weird things"
+→ That's EXACTLY the point! Halloween Chaos Mode is designed for MAXIMUM disruption.
+
+### "Page is unusable"
+→ SUCCESS! That's the goal - complete unusability at 60 seconds. Refresh to restart.
 
 ---
 
-## 🛠️ Development
+## 🎯 For Hackathon Judges
 
-### Tech Stack
+### Why This Matters
 
-- **Pure JavaScript** (ES6+) - no build tools required
-- **Chrome Extension Manifest V3**
-- **SVG** for eye rendering
-- **CSS3** for animations and effects
-- **Chrome Storage API** for preferences
+**Traditional AI integration:**
+- AI generates dialogue text
+- Behavior is still hardcoded
+- Limited to conversation
+- Single actions
 
-### Building Features
+**Our Halloween Chaos innovation:**
+- AI controls EVERYTHING
+- Agents execute MULTIPLE tools simultaneously
+- True autonomy with function calling
+- Emergent collective chaos
+- **Spontaneous disruption** (50% every 6s)
+- **Linear 60-second doom timer**
+- **Full page context awareness**
+- **Real-time action visibility**
+- Not just "chatbots" - actual CHAOTIC agents
 
-The codebase is highly modular. Each system is encapsulated in its own file with a clear API:
+### Technical Highlights
 
-```javascript
-// Example: Adding a new behavior
-BehaviorEngine.newBehavior = (agent) => {
-  // Your behavior logic
-};
-```
+1. **OpenAI Function Calling** - Cutting edge API usage with MULTIPLE actions
+2. **60-Second Doom Timer** - Linear corruption to guaranteed chaos
+3. **Spontaneous Actions** - 50% chance every 6s for constant disruption
+4. **Toggle States** - Persistent behaviors (dodgy, shaky, hidden)
+5. **Full Context System** - Page awareness + action history
+6. **Agent Autonomy** - Real decision-making driving CHAOS
+7. **Collective Intelligence** - Coordinated attacks on user
+8. **Halloween Theming** - Spooky messages and vibes 🎃
 
-### Testing
+### Live Demo Script
 
-1. **Load the extension** in developer mode
-2. **Open DevTools** on a test page
-3. **Check console** for Crux logs
-4. **Test on various sites:** Google, GitHub, Reddit, etc.
+1. Show settings and explain Halloween Chaos Mode
+2. Click "Possess Page" - **60-second countdown begins**
+3. Watch spontaneous disruptions (agents act every 6s)
+4. Show AI choosing MULTIPLE actions simultaneously
+5. Demonstrate agent coordination (they see each other's chaos)
+6. Show context: page info, action history, toggle states
+7. **At 60 seconds:** Page is COMPLETELY UNUSABLE
+8. Refresh to restart the chaos cycle
 
-### Performance Considerations
-
-- Maximum **50 agents** per page (configurable in `agent.js`)
-- Cursor tracking **throttled to 60 FPS**
-- Uses **requestAnimationFrame** for smooth animations
-- **MutationObserver** for dynamic content with debouncing
-
----
-
-## 🎯 Roadmap
-
-### v0.2.0 (Next Release)
-- [ ] Sound effects (whispers, creaks)
-- [ ] Agent clustering behavior
-- [ ] "Alpha" element that commands others
-- [ ] Customization options page
-- [ ] Firefox support
-
-### v0.3.0
-- [ ] Different corruption themes (Lovecraftian, Glitch, Nature)
-- [ ] Per-website corruption memory
-- [ ] Agent evolution over time
-- [ ] Multiplayer mode (multiple cursors)
-
-### Future Ideas
-- AI-generated dialogue (OpenAI integration)
-- Agent art styles (pixel art, 3D, hand-drawn)
-- Seasonal themes (Christmas, Easter)
-- "Nightmare mode" - extreme possession
-
----
-
-## 🐛 Known Issues
-
-- **Dynamic content:** Some SPAs may need manual refresh
-- **Performance:** Pages with 100+ interactive elements may lag
-- **Iframes:** Agents don't affect cross-origin iframes
-- **Fixed elements:** Position tracking may be off for sticky headers
-
-See [TASK.md](./TASK.md) for full issue tracker.
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! This is a hackathon project with lots of room for creativity.
-
-### How to Contribute
-
-1. **Fork** the repository
-2. **Create a feature branch:** `git checkout -b feature/amazing-feature`
-3. **Follow code style** (see [PLANNING.md](./PLANNING.md))
-4. **Keep files under 500 lines** (modular design)
-5. **Test thoroughly** on multiple websites
-6. **Submit a Pull Request**
-
-### Ideas for Contributions
-
-- New personality types
-- Additional behaviors
-- Sound effects library
-- Alternative eye styles
-- New corruption effects
-- Localization/translations
-- Better performance optimizations
+**Key points to emphasize:**
+- Agents do 2-3 actions at once (not single)
+- Spontaneous behavior (not just user-triggered)
+- Linear corruption timer (guaranteed doom)
+- Real-time collaboration between agents
 
 ---
 
 ## 📜 License
 
-MIT License - see [LICENSE](./LICENSE) for details.
+MIT License - See LICENSE file
 
 ---
 
-## 🙏 Acknowledgments
+## 🙏 Credits
 
-- Inspired by horror games and Halloween
-- Built for hackathon creativity
-- Special thanks to everyone who's scared of their own UI
-
----
-
-## 📧 Contact
-
-- **GitHub:** [@yourusername](https://github.com/yourusername)
-- **Issues:** [Report a bug](https://github.com/yourusername/crux/issues)
-- **Twitter:** [@yourhandle](https://twitter.com/yourhandle)
+Built for hackathon innovation. Pushing boundaries of AI agent autonomy in browser extensions.
 
 ---
 
 <div align="center">
 
-**Made with 🕷️ for Halloween**
+**Made with 🧠 and 🕷️**
 
-*"The page is alive... and it knows you're here."*
+*"Not AI-enhanced. AI-native."*
 
 </div>
-

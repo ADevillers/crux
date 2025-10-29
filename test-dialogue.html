@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Crux Dialogue Bubbles</title>
+  <style>
+    body {
+      padding: 50px;
+      font-family: Arial, sans-serif;
+    }
+    button {
+      margin: 20px;
+      padding: 15px 30px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧪 Crux Dialogue Test Page</h1>
+  <p>This page has many interactive elements to test with Crux.</p>
+  
+  <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <button>Click Me</button>
+    <button>Submit</button>
+    <button>Cancel</button>
+    <button>Save</button>
+    <button>Delete</button>
+    <button>Upload</button>
+    <button>Download</button>
+    <button>Share</button>
+  </div>
+  
+  <div style="margin-top: 30px;">
+    <input type="text" placeholder="Type something...">
+    <input type="email" placeholder="Your email">
+    <input type="password" placeholder="Password">
+  </div>
+  
+  <div style="margin-top: 30px;">
+    <a href="#">Link 1</a> |
+    <a href="#">Link 2</a> |
+    <a href="#">Link 3</a> |
+    <a href="#">Link 4</a>
+  </div>
+  
+  <div style="margin-top: 30px;">
+    <textarea placeholder="Write your thoughts..." rows="4" cols="50"></textarea>
+  </div>
+  
+  <div style="margin-top: 30px;">
+    <select>
+      <option>Choose one...</option>
+      <option>Option 1</option>
+      <option>Option 2</option>
+      <option>Option 3</option>
+    </select>
+  </div>
+  
+  <div style="margin-top: 30px;">
+    <h2>Testing Instructions:</h2>
+    <ol>
+      <li>Enable Crux extension</li>
+      <li>Open Console (F12)</li>
+      <li>Hover over buttons/inputs</li>
+      <li>Look for these logs:
+        <ul>
+          <li>🧠 AI decided: ...</li>
+          <li>📋 Actions: [...]</li>
+          <li>▶️ Executing: speak_dialogue</li>
+          <li>💬 "message" (emotion)</li>
+        </ul>
+      </li>
+      <li>You SHOULD see speech bubbles appear!</li>
+    </ol>
+  </div>
+</body>
+</html>
+

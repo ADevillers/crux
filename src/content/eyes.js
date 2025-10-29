@@ -3,10 +3,10 @@
 const EyeSystem = (() => {
   // Eye configuration based on personality
   const EYE_STYLES = {
-    shy: { size: 'small', color: '#9CA3AF', pupilSize: 0.3 },
-    rebellious: { size: 'large', color: '#EF4444', pupilSize: 0.5 },
-    playful: { size: 'medium', color: '#3B82F6', pupilSize: 0.4 },
-    paranoid: { size: 'medium', color: '#F59E0B', pupilSize: 0.6 }
+    shy: { size: 'small', color: '#000000', pupilSize: 0.3 },
+    rebellious: { size: 'large', color: '#000000', pupilSize: 0.5 },
+    playful: { size: 'medium', color: '#000000', pupilSize: 0.4 },
+    paranoid: { size: 'medium', color: '#000000', pupilSize: 0.6 }
   };
 
   let cursorX = 0;
@@ -35,9 +35,9 @@ const EyeSystem = (() => {
     const rect = element.getBoundingClientRect();
     
     // Calculate eye size based on element size and personality
-    const baseSize = Math.min(rect.width, rect.height) * 0.15;
-    const eyeSize = style.size === 'small' ? baseSize * 0.8 : 
-                    style.size === 'large' ? baseSize * 1.2 : baseSize;
+    const baseSize = Math.min(rect.width, rect.height) * 0.25;
+    const eyeSize = style.size === 'small' ? baseSize * 1.0 : 
+                    style.size === 'large' ? baseSize * 1.5 : baseSize * 1.2;
     
     const spacing = eyeSize * 1.5;
     
@@ -87,8 +87,8 @@ const EyeSystem = (() => {
     eyeWhite.setAttribute('cy', cy);
     eyeWhite.setAttribute('r', radius);
     eyeWhite.setAttribute('fill', '#FFFFFF');
-    eyeWhite.setAttribute('stroke', style.color);
-    eyeWhite.setAttribute('stroke-width', '1');
+    eyeWhite.setAttribute('stroke', '#000000');
+    eyeWhite.setAttribute('stroke-width', '2');
     g.appendChild(eyeWhite);
     
     // Pupil
