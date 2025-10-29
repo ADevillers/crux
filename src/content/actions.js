@@ -6,84 +6,170 @@ const ActionExecutor = (() => {
   // VISUAL DISRUPTIONS
   
   const dodge_cursor = (element, params) => {
-    const { direction, intensity } = params;
-    const distance = 30 * intensity;
+    const { intensity, duration } = params;
     
-    let offsetX = 0, offsetY = 0;
-    
-    switch(direction) {
-      case 'up': offsetY = -distance; break;
-      case 'down': offsetY = distance; break;
-      case 'left': offsetX = -distance; break;
-      case 'right': offsetX = distance; break;
-      case 'random':
-        const angle = Math.random() * Math.PI * 2;
-        offsetX = Math.cos(angle) * distance;
-        offsetY = Math.sin(angle) * distance;
-        break;
-    }
-    
-    // Add toggle state
+    // Add dodge state
     element.classList.add('crux-dodgy');
     
-    element.style.transition = 'transform 0.3s ease-out';
-    element.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+    // Calculate dodge direction (opposite from cursor)
+    const rect = element.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
     
-    // Return to normal after a bit and remove toggle state
+    // Get last known cursor position
+    const cursorX = window.cruxLastCursorX || centerX;
+    const cursorY = window.cruxLastCursorY || centerY;
+    
+    const deltaX = centerX - cursorX;
+    const deltaY = centerY - cursorY;
+    const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+    
+    // VIOLENT DODGE - flee in terror from cursor!
+    const dodgeDistance = 80 * (intensity || 0.8); // 64-96px - MUCH more aggressive!
+    let offsetX, offsetY;
+    
+    if (distance < 300) {
+      // Cursor nearby - FLEE IN TERROR!
+      const fearMultiplier = Math.max(1.5, (300 - distance) / 100); // Closer = more panic
+      offsetX = (deltaX / distance) * dodgeDistance * fearMultiplier;
+      offsetY = (deltaY / distance) * dodgeDistance * fearMultiplier;
+      
+      // Add erratic movement (panic!)
+      offsetX += (Math.random() - 0.5) * 30;
+      offsetY += (Math.random() - 0.5) * 30;
+    } else {
+      // Random aggressive dodge
+      const angle = Math.random() * Math.PI * 2;
+      offsetX = Math.cos(angle) * dodgeDistance * 1.5;
+      offsetY = Math.sin(angle) * dodgeDistance * 1.5;
+    }
+    
+    // VIOLENT escape animation
+    element.style.transition = 'transform 0.12s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+    element.style.transform = `translate(${offsetX}px, ${offsetY}px) rotate(${(Math.random() - 0.5) * 15}deg)`;
+    
+    // Add a "recoil" effect
     setTimeout(() => {
-      element.style.transform = '';
-      element.classList.remove('crux-dodgy');
-    }, 1500);
+      element.style.transform = `translate(${offsetX * 1.1}px, ${offsetY * 1.1}px) rotate(${(Math.random() - 0.5) * 20}deg)`;
+    }, 60);
     
-    console.log(`🏃 Dodged ${direction} with intensity ${intensity}`);
+    setTimeout(() => {
+      element.classList.remove('crux-dodgy');
+      element.style.transition = 'transform 0.4s ease-in-out';
+      element.style.transform = '';
+    }, duration || 2500);
+    
+    console.log(`↗️ FLED ${dodgeDistance.toFixed(1)}px in terror! Distance from cursor: ${distance.toFixed(1)}px`);
   };
   
   const shake_violently = (element, params) => {
     const { intensity, duration } = params;
     
-    // Add toggle state (persists during shake)
+    // Add shaking state
     element.classList.add('crux-shaking');
-    element.style.setProperty('--shake-intensity', intensity);
     
-    setTimeout(() => {
-      element.classList.remove('crux-shaking');
-    }, duration);
+    const shakeDuration = duration || 800; // Longer duration
+    const shakeIntensity = (intensity || 0.8) * 2; // DOUBLE the intensity!
     
-    console.log(`🔨 Shaking with intensity ${intensity} for ${duration}ms`);
+    // VIOLENT CONVULSIVE SHAKING
+    const startTime = Date.now();
+    const shakeInterval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      
+      if (elapsed > shakeDuration) {
+        clearInterval(shakeInterval);
+        element.classList.remove('crux-shaking');
+        element.style.transform = '';
+        return;
+      }
+      
+      // Escalating panic - shakes harder over time
+      const panicMultiplier = 1 + (elapsed / shakeDuration) * 0.5;
+      
+      const x = (Math.random() - 0.5) * 20 * shakeIntensity * panicMultiplier;
+      const y = (Math.random() - 0.5) * 20 * shakeIntensity * panicMultiplier;
+      const rotate = (Math.random() - 0.5) * 15 * shakeIntensity * panicMultiplier;
+      const scale = 1 + (Math.random() - 0.5) * 0.15 * shakeIntensity;
+      
+      element.style.transform = `translate(${x}px, ${y}px) rotate(${rotate}deg) scale(${scale})`;
+    }, 40); // Faster updates for more violent effect
+    
+    console.log(`🔴 CONVULSING VIOLENTLY (intensity: ${shakeIntensity.toFixed(1)})`);
   };
   
   const hide_temporarily = (element, params) => {
     const { duration } = params;
     
-    // Add toggle state
-    element.classList.add('crux-hidden');
+    const originalOpacity = element.style.opacity || '1';
+    const hideDuration = duration || 3000; // Longer hide
     
-    element.style.transition = 'opacity 0.3s ease';
-    element.style.opacity = '0.2';
+    // VIOLENT DISAPPEARANCE with glitch effect
+    element.style.transition = 'opacity 0.15s ease-out, transform 0.15s ease-out';
+    element.style.opacity = '0.05'; // Almost completely invisible
     element.style.pointerEvents = 'none';
+    element.style.transform = `scale(0.8) translateY(${(Math.random() - 0.5) * 20}px)`;
+    element.style.filter = 'blur(2px)';
+    
+    // Flicker in and out during hiding (haunted effect)
+    const flickerInterval = setInterval(() => {
+      element.style.opacity = Math.random() < 0.7 ? '0.05' : '0.3';
+    }, 150);
     
     setTimeout(() => {
-      element.style.opacity = '';
+      clearInterval(flickerInterval);
+      element.style.transition = 'opacity 0.6s ease-in, transform 0.6s ease-in';
+      element.style.opacity = originalOpacity;
       element.style.pointerEvents = '';
-      element.classList.remove('crux-hidden');
-    }, duration);
+      element.style.transform = '';
+      element.style.filter = '';
+    }, hideDuration);
     
-    console.log(`👻 Hiding for ${duration}ms`);
+    console.log(`👻 VANISHING for ${hideDuration}ms (haunted mode)`);
   };
   
   const glitch_appearance = (element, params) => {
-    const { style, duration } = params;
+    const { duration } = params;
     
-    // Add general glitching toggle state
     element.classList.add('crux-glitching');
-    element.classList.add(`crux-glitch-${style}`);
     
-    setTimeout(() => {
-      element.classList.remove(`crux-glitch-${style}`);
-      element.classList.remove('crux-glitching');
-    }, duration);
+    const glitchDuration = duration || 1500; // Longer glitch
+    const startTime = Date.now();
     
-    console.log(`✨ Glitch effect: ${style} for ${duration}ms`);
+    const glitchInterval = setInterval(() => {
+      const elapsed = Date.now() - startTime;
+      
+      if (elapsed > glitchDuration) {
+        clearInterval(glitchInterval);
+        element.classList.remove('crux-glitching');
+        element.style.filter = '';
+        element.style.transform = '';
+        element.style.opacity = '';
+        return;
+      }
+      
+      // VIOLENT REALITY-BREAKING GLITCH EFFECTS
+      const intensity = 1 + (elapsed / glitchDuration); // Escalates over time
+      
+      const filters = [
+        `hue-rotate(${Math.random() * 360}deg) saturate(${5 + Math.random() * 10})`,
+        `invert(${Math.random()}) contrast(${2 + Math.random() * 3})`,
+        `saturate(20) brightness(${1 + Math.random() * 2})`,
+        `contrast(${3 + Math.random() * 5}) hue-rotate(${Math.random() * 180}deg)`,
+        `brightness(${2 + Math.random() * 3}) blur(${Math.random() * 2}px)`
+      ];
+      
+      element.style.filter = filters[Math.floor(Math.random() * filters.length)];
+      element.style.transform = `translate(${(Math.random() - 0.5) * 15}px, ${(Math.random() - 0.5) * 15}px) 
+                                  rotate(${(Math.random() - 0.5) * 10}deg) 
+                                  scaleX(${0.9 + Math.random() * 0.3})`;
+      
+      // Random opacity flicker
+      if (Math.random() < 0.3) {
+        element.style.opacity = 0.3 + Math.random() * 0.7;
+      }
+    }, 60); // Faster glitch updates
+    
+    console.log(`⚡ REALITY BREAKING - VIOLENT GLITCH`);
   };
   
   // TEXT MANIPULATIONS
@@ -119,68 +205,40 @@ const ActionExecutor = (() => {
         break;
     }
     
-    // Apply glitched text
     if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-      const originalValue = element.value;
       element.value = glitchedText;
-      setTimeout(() => {
-        element.value = originalValue;
-        element.classList.remove('crux-glitching');
-      }, duration);
     } else {
-      const originalContent = element.textContent;
       element.textContent = glitchedText;
-      setTimeout(() => {
-        element.textContent = originalContent;
-        element.classList.remove('crux-glitching');
-      }, duration);
     }
+    
+    setTimeout(() => {
+      if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+        element.value = originalText;
+      } else {
+        element.textContent = originalText;
+      }
+      element.classList.remove('crux-glitching');
+    }, duration);
     
     console.log(`📝 Text glitched: ${style}`);
   };
   
-  const change_text = (element, params) => {
-    const { message, duration } = params;
-    
-    if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
-      const original = element.placeholder;
-      element.placeholder = message;
-      setTimeout(() => element.placeholder = original, duration);
-    } else {
-      const original = element.textContent;
-      element.textContent = message;
-      setTimeout(() => element.textContent = original, duration);
-    }
-    
-    console.log(`💬 Changed text to: "${message}"`);
-  };
-  
   // FUNCTIONAL DISRUPTIONS
   
-  const prevent_click = (element, params) => {
-    const handler = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      console.log('🚫 Click prevented!');
-      
-      if (params.reason) {
-        // Show reason briefly
-        const bubble = document.createElement('div');
-        bubble.className = 'crux-dialogue';
-        bubble.textContent = params.reason;
-        bubble.style.position = 'absolute';
-        const rect = element.getBoundingClientRect();
-        bubble.style.left = `${rect.left + rect.width/2}px`;
-        bubble.style.top = `${rect.top - 40}px`;
-        bubble.style.transform = 'translateX(-50%)';
-        document.body.appendChild(bubble);
-        setTimeout(() => bubble.remove(), 1500);
-      }
-    };
+  const block_interaction = (element, params) => {
+    const { duration } = params;
     
-    element.addEventListener('click', handler, { once: true, capture: true });
+    element.style.pointerEvents = 'none';
+    element.style.opacity = '0.7';
+    element.style.cursor = 'not-allowed';
     
-    console.log('🛑 Next click will be prevented');
+    setTimeout(() => {
+      element.style.pointerEvents = '';
+      element.style.opacity = '';
+      element.style.cursor = '';
+    }, duration);
+    
+    console.log(`🚫 Blocked for ${duration}ms`);
   };
   
   const delay_action = (element, params) => {
@@ -263,85 +321,79 @@ const ActionExecutor = (() => {
       }
     });
     
-    console.log(`📡 Signaled ${signaled} nearby agents: "${message}" (${urgency})`);
+    console.log(`📡 Signaled ${signaled} nearby agents: "${message}"`);
   };
   
   const coordinate_action = (element, params) => {
-    const { action, reason } = params;
+    const { targetAction, delay } = params;
     
-    console.log(`🤝 Coordinating: ${action} - ${reason}`);
+    // Signal nearby agents to coordinate
+    const nearbyElements = document.querySelectorAll('[data-crux-agent]');
     
-    // Broadcast coordination request
-    const event = new CustomEvent('crux-coordinate', {
-      detail: { action, reason, initiator: element }
+    nearbyElements.forEach(other => {
+      if (other === element) return;
+      
+      setTimeout(() => {
+        const event = new CustomEvent('crux-coordinate', {
+          detail: { action: targetAction, from: element }
+        });
+        other.dispatchEvent(event);
+      }, delay || 0);
     });
     
-    document.querySelectorAll('[data-crux-agent]').forEach(agent => {
-      if (agent !== element) {
-        agent.dispatchEvent(event);
-      }
-    });
+    console.log(`🎯 Coordinating ${targetAction} with nearby agents (delay: ${delay}ms)`);
   };
   
   const request_help = (element, params) => {
-    const { situation } = params;
+    const { reason } = params;
     
-    console.log(`🆘 Help requested: ${situation}`);
+    // Broadcast help request to all agents
+    const allAgents = document.querySelectorAll('[data-crux-agent]');
     
-    // Visual SOS
-    element.classList.add('crux-sos');
-    setTimeout(() => element.classList.remove('crux-sos'), 2000);
-    
-    // Broadcast help request
-    const event = new CustomEvent('crux-help', {
-      detail: { situation, from: element }
+    allAgents.forEach(other => {
+      if (other === element) return;
+      
+      const event = new CustomEvent('crux-help', {
+        detail: { reason, from: element }
+      });
+      other.dispatchEvent(event);
     });
     
-    document.querySelectorAll('[data-crux-agent]').forEach(agent => {
-      agent.dispatchEvent(event);
-    });
+    console.log(`🆘 Requesting help: ${reason}`);
   };
   
-  const do_nothing = (element, params) => {
-    console.log(`😌 Staying calm: ${params.reasoning || 'Strategic patience'}`);
-    // Literally do nothing - strategic choice
+  // TOOLS MAP - AI calls these by name
+  const tools = {
+    dodge_cursor,
+    shake_violently,
+    hide_temporarily,
+    glitch_appearance,
+    glitch_text,
+    block_interaction,
+    delay_action,
+    speak_dialogue,
+    signal_nearby,
+    coordinate_action,
+    request_help
   };
   
-  // Execute action by name
+  // Execute function by name
   const execute = (element, functionName, parameters) => {
-    const actions = {
-      dodge_cursor,
-      shake_violently,
-      hide_temporarily,
-      glitch_appearance,
-      glitch_text,
-      change_text,
-      prevent_click,
-      delay_action,
-      speak_dialogue,
-      signal_nearby,
-      coordinate_action,
-      request_help,
-      do_nothing
-    };
-    
-    const action = actions[functionName];
-    if (action) {
-      try {
-        action(element, parameters);
-        return true;
-      } catch (error) {
-        console.error(`Failed to execute ${functionName}:`, error);
-        return false;
-      }
+    const fn = tools[functionName];
+    if (fn) {
+      fn(element, parameters || {});
     } else {
-      console.warn(`Unknown action: ${functionName}`);
-      return false;
+      console.error(`Unknown action: ${functionName}`);
     }
   };
   
   return {
-    execute
+    execute,
+    tools
   };
 })();
 
+// Make available globally
+if (typeof window !== 'undefined') {
+  window.ActionExecutor = ActionExecutor;
+}

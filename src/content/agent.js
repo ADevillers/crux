@@ -77,9 +77,9 @@ class AIAgent {
     this.startSpontaneousActions();
   }
   
-  // Spontaneous actions - 50% chance every 6 seconds
+  // Spontaneous actions - 65% chance every 5 seconds (more frequent speech!)
   startSpontaneousActions() {
-    const interval = 6000; // 6 seconds between checks
+    const interval = 5000; // 5 seconds between checks (faster!)
     // Shorter initial delay (0-3s) so agents start talking sooner
     const initialDelay = Math.random() * 3000; // 0-3000ms
     
@@ -90,13 +90,13 @@ class AIAgent {
         
         // Check if we should speak (not too recently)
         const timeSinceLastSpeak = Date.now() - this.lastSpeakTime;
-        const canSpeak = timeSinceLastSpeak > 8000; // At least 8 seconds between speeches per agent
+        const canSpeak = timeSinceLastSpeak > 6000; // 6 seconds between speeches per agent (reduced from 8s)
         
-        // 50% chance to do something spontaneously, but respect speech cooldown
-        if (Math.random() < 0.5 && canSpeak) {
+        // 65% chance to do something spontaneously (increased from 50%)
+        if (Math.random() < 0.65 && canSpeak) {
           this.reactToEvent('spontaneous', { intensity: 'medium' });
         }
-      }, interval); // Every 6 seconds
+      }, interval); // Every 5 seconds
     }, initialDelay);
   }
   
@@ -170,6 +170,26 @@ class AIAgent {
     // Track interaction globally
     if (typeof CorruptionController !== 'undefined') {
       CorruptionController.trackInteraction(eventType);
+    }
+    
+    // Small chance for immediate quick commentary (15% chance before full AI)
+    if (Math.random() < 0.15 && typeof ActionExecutor !== 'undefined') {
+      const quickComments = [
+        `I'm the ${this.element.tagName.toLowerCase()}! Watch this!`,
+        `Hey! I'm causing chaos here!`,
+        `${this.element.tagName} reporting - ready to sabotage!`,
+        `They'll never catch me!`,
+        `I'm alive and NOT cooperating!`
+      ];
+      const timeSinceLastSpeak = Date.now() - this.lastSpeakTime;
+      if (timeSinceLastSpeak > 6000) {
+        const comment = quickComments[Math.floor(Math.random() * quickComments.length)];
+        ActionExecutor.execute(this.element, 'speak_dialogue', {
+          message: comment,
+          emotion: 'mischief'
+        });
+        this.lastSpeakTime = Date.now();
+      }
     }
     
     // Build full context using ContextBuilder
@@ -359,7 +379,7 @@ class AIAgent {
     
     // Check cooldown before speaking
     const timeSinceLastSpeak = Date.now() - this.lastSpeakTime;
-    if (timeSinceLastSpeak < 8000) {
+    if (timeSinceLastSpeak < 6000) {
       // Too soon, just shake instead of speaking
       if (typeof ActionExecutor !== 'undefined') {
         this.showEyesDuringAction();
