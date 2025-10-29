@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Crux - Possessed Web Experience",
+  "version": "0.1.0",
+  "description": "Let the interface experience the user. A Halloween-themed extension that turns websites into living, breathing entities.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "src/content/eyes.js",
+        "src/content/dialogue.js",
+        "src/content/behavior.js",
+        "src/content/corruption.js",
+        "src/content/agent.js",
+        "src/content/exorcism.js",
+        "src/content/content.js"
+      ],
+      "css": ["styles/crux.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "src/background/background.js"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["assets/*", "styles/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
+

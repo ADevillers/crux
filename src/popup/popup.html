@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crux Control</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🕸️ Crux</h1>
+      <p class="tagline">Let the interface experience the user</p>
+    </header>
+
+    <main>
+      <div class="status-section">
+        <div class="status-indicator">
+          <div class="status-dot" id="statusDot"></div>
+          <span id="statusText">Inactive</span>
+        </div>
+      </div>
+
+      <div class="toggle-section">
+        <label class="toggle-switch">
+          <input type="checkbox" id="toggleCrux">
+          <span class="slider"></span>
+        </label>
+        <span class="toggle-label">Possess Page</span>
+      </div>
+
+      <div class="info-section" id="infoSection" style="display: none;">
+        <div class="info-item">
+          <span class="info-label">Agents:</span>
+          <span class="info-value" id="agentCount">0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Corruption:</span>
+          <span class="info-value" id="corruptionLevel">Level 0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Status:</span>
+          <span class="info-value" id="corruptionPhase">Calm</span>
+        </div>
+      </div>
+
+      <div class="corruption-control" id="corruptionControl" style="display: none;">
+        <label class="control-label">
+          <span>⚡ Corruption Control</span>
+          <span class="control-value" id="sliderValue">Level 0</span>
+        </label>
+        <input 
+          type="range" 
+          id="corruptionSlider" 
+          min="0" 
+          max="5" 
+          step="1" 
+          value="0"
+          class="corruption-slider"
+        >
+        <div class="slider-labels">
+          <span class="slider-label">Calm</span>
+          <span class="slider-label">Possessed</span>
+        </div>
+      </div>
+
+      <div class="actions-section" id="actionsSection" style="display: none;">
+        <button class="btn btn-primary" id="exorciseBtn">
+          ✨ Exorcise Page
+        </button>
+      </div>
+
+      <div class="tips-section">
+        <p class="tip">💡 <strong>Tip:</strong> Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> to exorcise</p>
+        <p class="tip">💡 Type <code>exorcise()</code> in console</p>
+      </div>
+    </main>
+
+    <footer>
+      <p class="version">v0.1.0</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
+
